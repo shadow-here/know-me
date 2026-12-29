@@ -24,6 +24,7 @@ Then open http://localhost:4321.
 | Poems | `src/content/poems` |
 | Poem artworks | `src/art` |
 | Short thoughts | `src/data/thoughts.ts` |
+| Picture for shared links | `public/share.png`, 1200 x 630 |
 | Coffee photos | `src/coffee`, listed in `src/data/coffee.ts` |
 | Brews | `src/content/brews` |
 
