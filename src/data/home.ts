@@ -12,7 +12,7 @@ export const me = {
 export const intro = {
   headline: "I turn a founder's idea into something you can build, sell and defend.",
   about:
-    "I work in the founder's office at Off_Loop, across research, product, strategy and fundraising. I'm also a Certified Ethical Hacker and a final-year computer science student in Bhilai, India.",
+    "I work in the founder's office at Off_Loop, across research, product, strategy and fundraising. I also build and attack my own security labs, and I'm a final-year computer science student in Bhilai, India.",
 };
 
 export const principles = [
@@ -47,6 +47,13 @@ export const principles = [
     href: '/security/attack-detect-secure/',
   },
 ];
+
+export const certificate = {
+  subject: 'Threat Hunting, Digital Forensics and Governance Risk Compliance',
+  by: 'Coding Spoon',
+  date: '24 June 2026',
+  href: 'https://credsverse.com/credentials/8fcef06d-7489-4727-9d7a-b31bf1171a3d',
+};
 
 export const security = {
   steps: [

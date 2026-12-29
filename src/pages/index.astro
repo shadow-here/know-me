@@ -4,13 +4,13 @@ import Section from '../components/Section.astro';
 import Figures from '../components/Figures.astro';
 import Brew from '../components/Brew.astro';
 import Verses from '../components/Verses.astro';
-import { me, intro, principles, security, wins } from '../data/home';
+import { me, intro, principles, security, wins, certificate } from '../data/home';
 import { projects, labs, poems, brews } from '../data/content';
 const featured = projects.filter((p) => p.data.featured);
 const poem = poems[0]!;
 ---
 <Page
-  description={`${me.name.join(' ')} works in a founder's office across research, product and strategy, and is a Certified Ethical Hacker.`}
+  description={`${me.name.join(' ')} works in a founder's office across research, product and strategy, and builds hands-on security labs.`}
 >
   <div slot="behind" class="name" aria-hidden="true"><span>{me.name[0]}</span><span>{me.name[1]}</span></div>
 
@@ -52,7 +52,7 @@ const poem = poems[0]!;
 
   <Section id="security" form="shield" mood="security" picture>
     <div class="stop"><h2>I break into my own servers, then fix them</h2></div>
-    <p class="cert">Certified Ethical Hacker (CEH) <span class="todo">Certificate and verification link to come</span></p>
+    <p class="cert"><span>Cybersecurity certificate, {certificate.by}, 2026</span> <a class="pill" href={certificate.href}>Check it<span class="hidden"> on the issuer’s verification page</span></a></p>
     <ol class="steps">{security.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
     <div class="labs">
       {labs.map(({ id, data: l }) => (

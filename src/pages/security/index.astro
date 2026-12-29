@@ -3,17 +3,17 @@ import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import Figures from '../../components/Figures.astro';
 import Todo from '../../components/Todo.astro';
-import { security } from '../../data/home';
+import { security, certificate } from '../../data/home';
 import { labs } from '../../data/content';
 ---
 <Page
   title="Security"
   mood="security"
-  description="Certified Ethical Hacker with hands-on labs in attack, detection and hardening."
+  description="Hands-on security labs in attack, detection and hardening, and a cybersecurity certificate you can check."
 >
   <Section form="shield" mood="security" class="intro short">
     <h1>Security work you can check</h1>
-    <p>I'm a Certified Ethical Hacker who learns by building labs. Everything here ran on my own machines or in a closed lab, and every project links to its code or write-up.</p>
+    <p>I learn security by building labs and attacking them. Everything here ran on my own machines or in a closed lab, and every project links to its code or write-up.</p>
     <div class="go">
       <a class="pill solid" href="#labs">See the labs</a>
       <a class="pill" href="#certificate">Certificate</a>
@@ -21,13 +21,14 @@ import { labs } from '../../data/content';
   </Section>
 
   <Section id="certificate" form="shield" mood="security">
-    <div class="stop"><h2>Certified Ethical Hacker</h2></div>
+    <div class="stop"><h2>Cybersecurity certificate</h2></div>
     <article class="card wide">
-      <h3>CEH certificate</h3>
+      <h3>{certificate.subject}</h3>
       <dl>
-        {['Version', 'Issued', 'Certificate number', 'Check it here'].map((row) => <div><dt>{row}</dt><dd></dd></div>)}
+        <div><dt>Issued by</dt><dd>{certificate.by}</dd></div>
+        <div><dt>Date</dt><dd>{certificate.date}</dd></div>
+        <div><dt>Check it here</dt><dd><a href={certificate.href}>Verification page</a></dd></div>
       </dl>
-      <span class="todo">Certificate and verification link to come</span>
     </article>
   </Section>
 
