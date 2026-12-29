@@ -1,0 +1,11 @@
+---
+// One stretch of a page: which dot picture it shows and which mood it sets.
+import Form from './Form.astro';
+import type { FormName } from '../lib/forms';
+interface Props { form: FormName; mood?: 'work' | 'security' | 'personal'; id?: string; class?: string; picture?: boolean }
+const { form, mood = 'work', id, class: name, picture } = Astro.props;
+---
+<section id={id} class={name} data-form={form} data-mood={mood}>
+  {picture && <Form name={form} />}
+  <slot />
+</section>

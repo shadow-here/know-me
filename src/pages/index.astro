@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import Figures from '../components/Figures.astro';
+import Brew from '../components/Brew.astro';
+import { me, intro, principles, security, wins } from '../data/home';
+import { projects, labs, poems, brews } from '../data/content';
+const featured = projects.filter((p) => p.data.featured);
+const Poem = poems[0] ? (await render(poems[0])).Content : null;
+---
+<Page
+  description={`${me.name.join(' ')} works in a founder's office across research, product and strategy, and is a Certified Ethical Hacker.`}
+>
+  <div slot="behind" class="name" aria-hidden="true"><span>{me.name[0]}</span><span>{me.name[1]}</span></div>
+
+  <Section form="graph" class="intro">
+    <h1>{intro.headline}</h1>
+    <p>{intro.about}</p>
+    <div class="go">
+      <a class="pill solid" href={`mailto:${me.email}`}>Email me</a>
+      <a class="pill" href="#work">See my work</a>
+    </div>
+  </Section>
+
+  <Section id="how" form="graph">
+    <div class="stop"><h2>How I work</h2></div>
+    <ol class="principles">
+      {principles.map((p) => (
+        <li class="stop">
+          <h3>{p.title}</h3>
+          <div class="pair"><p>{p.text}</p><p><a href={p.href}>{p.proof}</a></p></div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="work" form="graph">
+    <div class="stop"><h2>Selected work</h2></div>
+    <div class="jobs">
+      {featured.map(({ id, data: w }) => (
+        <article>
+          <div class="meta"><span>{w.role}</span><span>{w.dates}</span></div>
+          <h3><a href={`/work/${id}/`}>{w.name}</a></h3>
+          <p>{w.summary}</p>
+          {w.figures.length > 0 ? <Figures items={w.figures} /> : <ul class="skills">{w.skills.map((s) => <li>{s}</li>)}</ul>}
+        </article>
+      ))}
+      <a class="pill solid" href="/work/">All work</a>
+    </div>
+  </Section>
+
+  <Section id="security" form="shield" mood="security" picture>
+    <div class="stop"><h2>I break into my own servers, then fix them</h2></div>
+    <p class="cert">Certified Ethical Hacker (CEH) <span class="todo">Certificate and verification link to come</span></p>
+    <ol class="steps">{security.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    <div class="labs">
+      {labs.map(({ id, data: l }) => (
+        <article>
+          <h3><a href={`/security/${id}/`}>{l.name}</a></h3>
+          <p>{l.summary}</p>
+          <p class="tools">{l.tools}</p>
+        </article>
+      ))}
+      <a class="pill solid" href="/security/">All security work</a>
+    </div>
+  </Section>
+
+  <Section id="wins" form="trophy" picture>
+    <div class="stop"><h2>Four hackathon wins and a runner-up</h2></div>
+    <ul class="wins">
+      {wins.map(([event, result, track]) => <li><h3>{event}</h3><b>{result}</b>{track && <span>{track}</span>}</li>)}
+    </ul>
+  </Section>
+
+  <Section id="personal" form="bean" mood="personal" picture>
+    <div class="stop"><h2>Off the clock, I write poems and brew coffee</h2></div>
+    <div class="clock">
+      <div class="poem lines">
+        {Poem && <Poem />}
+        {poems[0]?.data.placeholder && <span class="todo">First poem to come</span>}
+      </div>
+      {brews[0] && <Brew brew={brews[0]} />}
+    </div>
+    <div class="go"><a class="pill solid" href="/personal/">More poems and coffee</a></div>
+  </Section>
+</Page>

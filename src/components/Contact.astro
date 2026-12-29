@@ -1,0 +1,16 @@
+---
+import { me } from '../data/home';
+import Section from './Section.astro';
+---
+<Section id="contact" form="graph">
+  <div class="stop"><h2>Have an idea that needs working out?</h2></div>
+  <a class="address" id="address" href={`mailto:${me.email}`}>{me.email}</a>
+  <div class="go">
+    <button class="pill solid" id="copy" type="button" data-email={me.email} aria-live="polite">Copy email</button>
+    <a class="pill" href={me.linkedin}>LinkedIn</a>
+    <a class="pill" href={me.github}>GitHub</a>
+  </div>
+  <p class="now">Right now I'm in the founder's office at Off Loop and finishing my computer science degree, due May 2027. I'm open to founder's office roles.</p>
+  <p class="gap"><span class="todo">Public resume to come</span></p>
+  <footer><span>{me.name.join(' ')}, {new Date().getFullYear()}</span><a href="#top">Back to top</a></footer>
+</Section>

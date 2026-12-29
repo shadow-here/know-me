@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { poems } from '../../data/content';
+
+export const getStaticPaths = () =>
+  poems.map((poem, i) => ({ params: { slug: poem.id }, props: { poem, next: poems[i + 1] } }));
+
+const { poem, next } = Astro.props;
+const { Content } = await render(poem);
+---
+<Page bare title={poem.data.title} mood="personal" description={`A poem: ${poem.data.title}`}>
+  <article class="poem lines">
+    <h1>{poem.data.title}</h1>
+    <Content />
+    {poem.data.year && <p class="year">{poem.data.year}</p>}
+    {poem.data.placeholder && <span class="todo">First poem to come</span>}
+  </article>
+  <div class="turn">
+    <a href="/personal/#poems">All poems</a>
+    {next && <a href={`/poems/${next.id}/`}>Next: {next.data.title}</a>}
+  </div>
+</Page>

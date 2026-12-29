@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import Brew from '../components/Brew.astro';
+import { poems, brews } from '../data/content';
+const first = poems[0];
+const Poem = first ? (await render(first)).Content : null;
+---
+<Page
+  title="Personal"
+  mood="personal"
+  description="Poems, home brewing and a log of recent coffees."
+>
+  <Section form="nib" mood="personal" class="intro short">
+    <h1>Poems and coffee</h1>
+    <p>Two things I do slowly. I write poems, and I brew coffee at home, changing one thing at a time until it tastes right.</p>
+    <div class="go">
+      <a class="pill solid" href="#poems">Read a poem</a>
+      <a class="pill" href="#coffee">See the brews</a>
+    </div>
+  </Section>
+
+  <Section id="poems" form="nib" mood="personal">
+    <div class="stop"><h2>Poems</h2></div>
+    {first && Poem && (
+      <div class="poem lines">
+        <Poem />
+        {first.data.placeholder && <span class="todo">First poem to come</span>}
+      </div>
+    )}
+    <ul class="wins">
+      {poems.map(({ id, data }) => <li><h3><a href={`/poems/${id}/`}>{data.title}</a></h3><b>{data.year}</b></li>)}
+    </ul>
+  </Section>
+
+  <Section id="coffee" form="bean" mood="personal" picture>
+    <div class="stop"><h2>How I got into coffee</h2></div>
+    <div class="clock">
+      <div class="photo"><span class="todo">Photo of your coffee setup to come</span></div>
+      <div>
+        <p class="lead flush">A few lines go here: the first cup that made you curious, what you brew with now, and what you're still trying to get right.</p>
+        <p class="gap"><span class="todo">Your coffee story to come</span></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="brews" form="cup" mood="personal" picture>
+    <div class="stop"><h2>Brew log</h2></div>
+    <p class="lead">The same eight notes for every cup, so I can tell what changed.</p>
+    <div class="cards">{brews.map((brew) => <Brew brew={brew} />)}</div>
+  </Section>
+</Page>

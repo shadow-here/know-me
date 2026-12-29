@@ -1,0 +1,27 @@
+---
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import Figures from '../../components/Figures.astro';
+import { projects } from '../../data/content';
+---
+<Page
+  title="Work"
+  description="Startup, product and hackathon projects, each with a case study."
+>
+  <Section form="graph" class="intro short">
+    <h1>Work</h1>
+    <p>A founder's office role, two startups of my own and three projects. Each one opens to the problem, what I did and what came of it.</p>
+    <ul class="index">
+      {projects.map(({ id, data: p }) => <li><a href={`/work/${id}/`}><b>{p.name}</b><span>{p.role}</span></a></li>)}
+    </ul>
+  </Section>
+  {projects.map(({ id, data: p }) => (
+    <Section form={p.form} class="project" picture>
+      <div class="stop"><h2><a href={`/work/${id}/`}>{p.name}</a></h2></div>
+      <div class="meta"><span>{p.role}</span><span>{p.dates}</span></div>
+      <p class="lead">{p.summary}</p>
+      <Figures items={p.figures} />
+      <div class="go"><a class="pill" href={`/work/${id}/`}>Read the case study<span class="hidden">: {p.name}</span></a></div>
+    </Section>
+  ))}
+</Page>

@@ -1,0 +1,5 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && <ul class="todos">{items.map((t) => <li class="todo">To come: {t.charAt(0).toLowerCase() + t.slice(1)}</li>)}</ul>}

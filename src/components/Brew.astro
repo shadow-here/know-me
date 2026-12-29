@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { brew: CollectionEntry<'brews'> }
+const { name, placeholder, ...b } = Astro.props.brew.data;
+const rows: [string, string | undefined][] = [
+  ['Bean and roaster', b.bean], ['Method', b.method], ['Dose and water', b.dose], ['Grind', b.grind],
+  ['Temperature', b.temperature], ['Time', b.time], ['Taste', b.taste], ['Brew it again?', b.again],
+];
+---
+<article class="card">
+  <h3>{placeholder ? 'Latest brew' : name}</h3>
+  <dl>{rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  {placeholder && <span class="todo">First brew to come</span>}
+</article>

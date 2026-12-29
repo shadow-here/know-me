@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { me } from '../data/home';
+import Contact from '../components/Contact.astro';
+interface Props { title?: string; description: string; mood?: 'work' | 'security' | 'personal'; bare?: boolean }
+const { title, description, mood = 'work', bare = false } = Astro.props;
+const name = me.name.join(' ');
+const full = title ? `${title}, ${name}` : name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{full}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 22 16 8l8 13' fill='none' stroke='%23888' stroke-width='2'/%3E%3Ccircle cx='9' cy='22' r='5'/%3E%3Ccircle cx='16' cy='8' r='6'/%3E%3Ccircle cx='24' cy='21' r='4'/%3E%3C/svg%3E" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-mood={mood}>
+    <header class="top">
+      <a href="/">{name}</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+          <a href="/#how">How I work</a>
+          <a href="/work/">Work</a>
+          <a href="/security/">Security</a>
+          <a href="/#wins">Achievements</a>
+          <a href="/personal/">Personal</a>
+          <a href={bare ? '/#contact' : '#contact'}>Contact</a>
+        </nav>
+      </details>
+    </header>
+    {bare ? (
+      <main id="top" class="bare"><slot /></main>
+    ) : (
+      <div class="page" id="top">
+        <slot name="behind" />
+        <aside>
+          <canvas id="symbol" role="img" aria-label="A picture made of dots that changes with each part of the page."></canvas>
+        </aside>
+        <main>
+          <slot />
+          <Contact />
+        </main>
+      </div>
+    )}
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

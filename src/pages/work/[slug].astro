@@ -1,0 +1,52 @@
+---
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import Figures from '../../components/Figures.astro';
+import Todo from '../../components/Todo.astro';
+import { projects } from '../../data/content';
+
+export const getStaticPaths = () =>
+  projects.map((project, i) => ({ params: { slug: project.id }, props: { project, next: projects[(i + 1) % projects.length]! } }));
+
+const { project, next } = Astro.props;
+const p = project.data;
+---
+<Page
+  title={p.name}
+  description={p.summary}
+>
+  <Section form={p.form} class="intro short">
+    <a class="back" href="/work/">All work</a>
+    <h1>{p.name}</h1>
+    <div class="meta"><span>{p.role}</span><span>{p.dates}</span></div>
+    <p>{p.summary}</p>
+    <Figures items={p.figures} />
+    {p.skills.length > 0 && <ul class="skills">{p.skills.map((s) => <li>{s}</li>)}</ul>}
+    {p.links.length > 0 && <div class="go">{p.links.map((l) => <a class="pill" href={l.href}>{l.label}</a>)}</div>}
+    <Todo items={p.todo} />
+  </Section>
+  <Section form={p.form} class="parts">
+    <div class="part stop">
+      <h2>The problem</h2>
+      <div>{p.problem ? <p class="big">{p.problem}</p> : <span class="todo">To come: the problem in one or two lines</span>}</div>
+    </div>
+    <div class="part stop">
+      <h2>What I did</h2>
+      <dl class="did">{p.did.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+    {p.flow.length > 0 && <ol class="steps">{p.flow.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
+    <div class="part stop">
+      <h2>What I decided against</h2>
+      <div>{p.against ? <p>{p.against}</p> : <span class="todo">To come: one thing you chose not to do, and why</span>}</div>
+    </div>
+    <div class="part stop">
+      <h2>The result</h2>
+      <div>{p.result ? <p class="big">{p.result}</p> : <span class="todo">To come: what happened in the end</span>}</div>
+    </div>
+    <div class="part stop">
+      <h2>What I would do differently</h2>
+      <div>{p.different ? <p>{p.different}</p> : <span class="todo">To come: the lesson you took from it</span>}</div>
+    </div>
+    <a class="next" href={`/work/${next.id}/`}><span>Next project</span><b>{next.data.name}</b></a>
+  </Section>
+</Page>

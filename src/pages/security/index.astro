@@ -1,0 +1,67 @@
+---
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import Figures from '../../components/Figures.astro';
+import Todo from '../../components/Todo.astro';
+import { security } from '../../data/home';
+import { labs } from '../../data/content';
+---
+<Page
+  title="Security"
+  mood="security"
+  description="Certified Ethical Hacker with hands-on labs in attack, detection and hardening."
+>
+  <Section form="shield" mood="security" class="intro short">
+    <h1>Security work you can check</h1>
+    <p>I'm a Certified Ethical Hacker who learns by building labs. Everything here ran on my own machines or in a closed lab, and every project links to its code or write-up.</p>
+    <div class="go">
+      <a class="pill solid" href="#labs">See the labs</a>
+      <a class="pill" href="#certificate">Certificate</a>
+    </div>
+  </Section>
+
+  <Section id="certificate" form="shield" mood="security">
+    <div class="stop"><h2>Certified Ethical Hacker</h2></div>
+    <article class="card wide">
+      <h3>CEH certificate</h3>
+      <dl>
+        {['Version', 'Issued', 'Certificate number', 'Check it here'].map((row) => <div><dt>{row}</dt><dd></dd></div>)}
+      </dl>
+      <span class="todo">Certificate and verification link to come</span>
+    </article>
+  </Section>
+
+  <Section form="shield" mood="security">
+    <div class="stop"><h2>How I test</h2></div>
+    <p class="lead">A fix isn't finished until the same attack has been tried again.</p>
+    <ol class="steps">{security.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  </Section>
+
+  {labs.map(({ id, data: l }, i) => (
+    <Section id={i === 0 ? 'labs' : undefined} form={l.form} mood="security" class="project" picture={l.form !== 'shield'}>
+      <div class="stop"><h2><a href={`/security/${id}/`}>{l.name}</a></h2></div>
+      <p class="lead">{l.summary}</p>
+      <Figures items={l.figures} />
+      <p class="tools">{l.tools}</p>
+      <div class="go">
+        <a class="pill solid" href={`/security/${id}/`}>Read the write-up<span class="hidden">: {l.name}</span></a>
+        <a class="pill" href={l.href}>View on GitHub<span class="hidden">: {l.name}</span></a>
+      </div>
+      <Todo items={l.todo} />
+    </Section>
+  ))}
+
+  <Section form="shield" mood="security">
+    <div class="stop"><h2>Earlier labs</h2></div>
+    <div class="labs">
+      {security.more.map((m) => (
+        <article>
+          <h3>{m.name}</h3>
+          <p>{m.text}</p>
+          <p class="tools">{m.tools}</p>
+          <a class="pill" href={m.href}>View on GitHub<span class="hidden">: {m.name}</span></a>
+        </article>
+      ))}
+    </div>
+  </Section>
+</Page>

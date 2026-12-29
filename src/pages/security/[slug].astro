@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import Figures from '../../components/Figures.astro';
+import Todo from '../../components/Todo.astro';
+import { labs } from '../../data/content';
+
+export const getStaticPaths = () =>
+  labs.map((lab, i) => ({ params: { slug: lab.id }, props: { lab, next: labs[(i + 1) % labs.length]! } }));
+
+const { lab, next } = Astro.props;
+const l = lab.data;
+const { Content } = await render(lab);
+---
+<Page
+  title={l.name}
+  mood="security"
+  description={l.summary}
+>
+  <Section form={l.form} mood="security" class="intro short">
+    <a class="back" href="/security/">All security work</a>
+    <h1>{l.name}</h1>
+    <p>{l.summary}</p>
+    <Figures items={l.figures} />
+    <p class="tools">{l.tools}</p>
+    <div class="go"><a class="pill solid" href={l.href}>View on GitHub</a></div>
+    <Todo items={l.todo} />
+  </Section>
+  <Section form={l.form} mood="security" class="prose">
+    <Content />
+    <a class="next" href={`/security/${next.id}/`}><span>Next lab</span><b>{next.data.name}</b></a>
+  </Section>
+</Page>

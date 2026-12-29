@@ -1,0 +1,79 @@
+// The words on the home page, plus contact details used on every page.
+// Projects, labs, poems and brews live in src/content, one file each.
+
+export const me = {
+  name: ['Annepu', 'Sagar'],
+  email: 'sagar.annepu.edu@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/a-sagar-716b04215',
+  github: 'https://github.com/shadow-here',
+};
+
+export const intro = {
+  headline: "I turn a founder's idea into something you can build, sell and defend.",
+  about:
+    "I work in the founder's office at Off Loop, across research, product, strategy and fundraising. I'm also a Certified Ethical Hacker and a final-year computer science student in Bhilai, India.",
+};
+
+export const principles = [
+  {
+    title: 'Make the vague concrete',
+    text: 'I take a loose idea and turn it into a plan people can act on: what to build first, who it is for, and how it pays for itself.',
+    proof: 'HomeForge, taken from an idea to a marketplace with 20+ verified professionals.',
+    href: '/work/homeforge/',
+  },
+  {
+    title: 'Read widely, explain simply',
+    text: 'I do the deep reading so nobody else has to, then hand over the one page that matters.',
+    proof: '50+ research papers and datasets turned into one guide a beginner can follow, at Off Loop.',
+    href: '/work/off-loop/',
+  },
+  {
+    title: 'Show the working',
+    text: 'I build estimates from the bottom up, so they still hold when someone questions them.',
+    proof: 'Bottom-up market sizing at Off Loop.',
+    href: '/work/off-loop/',
+  },
+  {
+    title: 'Cut before adding',
+    text: 'Deciding what to leave out keeps a product affordable, and easy to explain.',
+    proof: 'Product definition at Off Loop, including what not to build.',
+    href: '/work/off-loop/',
+  },
+  {
+    title: 'Attack it, then fix it',
+    text: 'I look for how something breaks before someone else finds out.',
+    proof: 'My Azure lab: attacked, hardened, then attacked again.',
+    href: '/security/attack-detect-secure/',
+  },
+];
+
+export const security = {
+  steps: [
+    ['Attack', 'Scan, guess passwords, log in, take admin rights.'],
+    ['Detect', 'Find every step in the central logs with four queries.'],
+    ['Harden', 'Tighten logins, close ports, restrict access.'],
+    ['Attack again', 'Repeat it, and compare the logs.'],
+  ],
+  more: [
+    {
+      name: 'Cloud Server Hardening',
+      text: 'Locked down a Google Cloud server step by step: key-only logins, no root access, a firewall, automatic bans after failed logins, and an audit log.',
+      tools: 'Google Cloud, Ubuntu, SSH, UFW, Fail2ban, auditd',
+      href: 'https://github.com/shadow-here/Cloud-Server-Hardening',
+    },
+    {
+      name: 'Ethical Hacking Project',
+      text: 'Tested a deliberately weak practice machine in a private network, from first scan to taking control, then wrote up how to fix each hole.',
+      tools: 'Kali Linux, Nmap, Metasploit, John the Ripper, Metasploitable 2',
+      href: 'https://github.com/shadow-here/Ethical-Hacking-Project',
+    },
+  ],
+};
+
+export const wins = [
+  ["BGI'25 Global Hackathon", 'Winner', ''],
+  ["HackIndia Ignite'25, National", 'Winner', 'SingularityNET track'],
+  ['CodeUtsava 9.0, NIT Raipur', 'Winner', ''],
+  ["HackIndia Spark'25", 'Winner', 'SingularityNET track'],
+  ["HackIndia Spark'24", '1st runner-up', 'Web3 track'],
+];
