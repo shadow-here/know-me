@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
 import { me } from '../data/home';
+import turn from '../scripts/turn.js?raw';
 import Contact from '../components/Contact.astro';
-interface Props { title?: string; description: string; mood?: 'work' | 'security' | 'personal'; bare?: boolean }
-const { title, description, mood = 'work', bare = false } = Astro.props;
+interface Props { title?: string; description: string; mood?: 'work' | 'security' | 'personal'; bare?: boolean; tone?: { ground?: string; ink?: string } }
+const { title, description, mood = 'work', bare = false, tone } = Astro.props;
+const style = tone?.ground && tone.ink ? `--bg:${tone.ground};--ink:${tone.ink}` : undefined;
 const name = me.name.join(' ');
 const full = title ? `${title}, ${name}` : name;
 ---
@@ -18,8 +20,9 @@ const full = title ? `${title}, ${name}` : name;
     <meta property="og:description" content={description} />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 22 16 8l8 13' fill='none' stroke='%23888' stroke-width='2'/%3E%3Ccircle cx='9' cy='22' r='5'/%3E%3Ccircle cx='16' cy='8' r='6'/%3E%3Ccircle cx='24' cy='21' r='4'/%3E%3C/svg%3E" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline set:html={turn} />
   </head>
-  <body data-mood={mood}>
+  <body data-mood={mood} style={style}>
     <header class="top">
       <a href="/">{name}</a>
       <details id="menu">
@@ -35,7 +38,7 @@ const full = title ? `${title}, ${name}` : name;
       </details>
     </header>
     {bare ? (
-      <main id="top" class="bare"><slot /></main>
+      <main id="top"><slot /></main>
     ) : (
       <div class="page" id="top">
         <slot name="behind" />

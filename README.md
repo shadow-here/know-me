@@ -22,6 +22,16 @@ Then open http://localhost:4321.
 | Case studies | `src/content/work` |
 | Security write-ups | `src/content/labs` |
 | Poems | `src/content/poems` |
+| Poem artworks | `src/art` |
+| Short thoughts | `src/data/thoughts.ts` |
 | Brews | `src/content/brews` |
 
-To add a poem or a brew, add a new file next to the first one and remove `placeholder: true`.
+To add a brew, add a new file next to the first one and remove `placeholder: true`.
+
+To add a poem, copy a file in `src/content/poems` and change the top part:
+
+- `ground` and `ink` are the two colours of the page.
+- `art` is the picture's file name in `src/art`, and `alt` describes it for people who can't see it. Leave both out until the picture is ready.
+- Start a line with `## ` to print it larger.
+
+A picture in `src/art` is a transparent WebP that holds only the ink. The page colours it with `ink`.

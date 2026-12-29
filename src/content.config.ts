@@ -27,7 +27,11 @@ export const collections = {
   }),
   poems: defineCollection({
     loader: files('poems'),
-    schema: z.object({ order: z.number(), title: z.string(), year: z.number().optional(), placeholder: z.boolean().default(false) }),
+    // art: a file in src/art. ground and ink: the two colours the whole page takes on.
+    schema: z.object({
+      order: z.number(), title: z.string(), untitled: z.boolean().default(false), year: z.number().optional(),
+      art: z.string().optional(), alt: z.string().optional(), ground: z.string().optional(), ink: z.string().optional(),
+    }),
   }),
   brews: defineCollection({
     loader: files('brews'),

@@ -1,11 +1,10 @@
 ---
-import { render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Section from '../components/Section.astro';
 import Brew from '../components/Brew.astro';
+import Verses from '../components/Verses.astro';
 import { poems, brews } from '../data/content';
-const first = poems[0];
-const Poem = first ? (await render(first)).Content : null;
+const first = poems[0]!;
 ---
 <Page
   title="Personal"
@@ -16,22 +15,18 @@ const Poem = first ? (await render(first)).Content : null;
     <h1>Poems and coffee</h1>
     <p>Two things I do slowly. I write poems, and I brew coffee at home, changing one thing at a time until it tastes right.</p>
     <div class="go">
-      <a class="pill solid" href="#poems">Read a poem</a>
+      <a class="pill solid" href="/poems/">Read the poems</a>
       <a class="pill" href="#coffee">See the brews</a>
     </div>
   </Section>
 
   <Section id="poems" form="nib" mood="personal">
     <div class="stop"><h2>Poems</h2></div>
-    {first && Poem && (
-      <div class="poem lines">
-        <Poem />
-        {first.data.placeholder && <span class="todo">First poem to come</span>}
-      </div>
-    )}
-    <ul class="wins">
-      {poems.map(({ id, data }) => <li><h3><a href={`/poems/${id}/`}>{data.title}</a></h3><b>{data.year}</b></li>)}
-    </ul>
+    <div class="poem">
+      <h3><a class="title" href={`/poems/${first.id}/`}>{first.data.title}</a></h3>
+      <Verses body={first.body!} verses={1} />
+    </div>
+    <div class="go"><a class="pill solid" href="/poems/">All {poems.length} poems</a></div>
   </Section>
 
   <Section id="coffee" form="bean" mood="personal" picture>

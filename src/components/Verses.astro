@@ -1,0 +1,11 @@
+---
+// Prints a poem line by line, so long lines wrap with a hanging indent.
+// A line that starts with ## is said louder, with a pause around it.
+interface Props { body: string; verses?: number }
+const { body, verses } = Astro.props;
+const curl = (s: string) => s.replaceAll("'", '’').replaceAll('...', '…');
+const parts = curl(body).trim().split(/\r?\n\s*\r?\n/).slice(0, verses).map((v) => v.split(/\r?\n/));
+---
+{parts.map((lines, i) => lines[0]!.startsWith('## ')
+  ? <p class="loud" style={`--n:${i}`}><span>{lines[0]!.slice(3)}</span></p>
+  : <p style={`--n:${i}`}>{lines.map((l) => <span>{l}</span>)}</p>)}

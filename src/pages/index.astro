@@ -1,13 +1,13 @@
 ---
-import { render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Section from '../components/Section.astro';
 import Figures from '../components/Figures.astro';
 import Brew from '../components/Brew.astro';
+import Verses from '../components/Verses.astro';
 import { me, intro, principles, security, wins } from '../data/home';
 import { projects, labs, poems, brews } from '../data/content';
 const featured = projects.filter((p) => p.data.featured);
-const Poem = poems[0] ? (await render(poems[0])).Content : null;
+const poem = poems[0]!;
 ---
 <Page
   description={`${me.name.join(' ')} works in a founder's office across research, product and strategy, and is a Certified Ethical Hacker.`}
@@ -76,12 +76,12 @@ const Poem = poems[0] ? (await render(poems[0])).Content : null;
   <Section id="personal" form="bean" mood="personal" picture>
     <div class="stop"><h2>Off the clock, I write poems and brew coffee</h2></div>
     <div class="clock">
-      <div class="poem lines">
-        {Poem && <Poem />}
-        {poems[0]?.data.placeholder && <span class="todo">First poem to come</span>}
+      <div class="poem">
+        <h3><a class="title" href={`/poems/${poem.id}/`}>{poem.data.title}</a></h3>
+        <Verses body={poem.body!} verses={1} />
       </div>
       {brews[0] && <Brew brew={brews[0]} />}
     </div>
-    <div class="go"><a class="pill solid" href="/personal/">More poems and coffee</a></div>
+    <div class="go"><a class="pill solid" href="/poems/">All poems</a><a class="pill" href="/personal/">Poems and coffee</a></div>
   </Section>
 </Page>

@@ -1,0 +1,23 @@
+---
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import { poems } from '../../data/content';
+import { thoughts } from '../../data/thoughts';
+---
+<Page title="Poems" mood="personal" description="Poems by Annepu Sagar. Each one opens into its own picture and colours.">
+  <Section form="nib" mood="personal" class="intro short">
+    <h1>Poems</h1>
+    <p>Choose a title. The page changes to suit the poem.</p>
+    <ul class="titles">
+      {poems.map(({ id, data }) => (
+        <li><a href={`/poems/${id}/`} style={`--ground:${data.ground}`}><span class="title">{data.title.replaceAll("'", '’')}</span></a></li>
+      ))}
+    </ul>
+  </Section>
+  <Section id="thoughts" form="nib" mood="personal">
+    <div class="stop"><h2>Short thoughts</h2></div>
+    <ul class="thoughts">
+      {thoughts.map((lines) => <li><p>{lines.map((l) => <span>{l.replaceAll("'", '’')}</span>)}</p></li>)}
+    </ul>
+  </Section>
+</Page>
