@@ -18,7 +18,7 @@ const picture = art && pictures[`../../art/${art}`];
 ---
 <Page bare title={curl(title)} mood="personal" tone={{ ground, ink }} description={`A poem by Annepu Sagar: ${curl(title)}.`}>
   <article class:list={['leaf', !picture && 'plain']} style={`--long:${title.length}`}>
-    <h1><span>{curl(title)}</span></h1>
+    <h1><span>{curl(title).replaceAll('Oh ', 'Oh\u00a0')}</span></h1>
     {picture && <div class="art" role="img" aria-label={alt} style={`--art:url("${picture}")`}></div>}
     <div class="poem">
       <Verses body={poem.body!} />
