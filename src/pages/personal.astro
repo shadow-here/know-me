@@ -23,7 +23,7 @@ const first = poems[0]!;
   <Section id="poems" form="nib" mood="personal">
     <div class="stop"><h2>Poems</h2></div>
     <div class="poem">
-      <h3><a class="title" href={`/poems/${first.id}/`}>{first.data.title}</a></h3>
+      <h3 class="titles"><a href={`/poems/${first.id}/`} style={`--ground:${first.data.ground}`}><span class="title">{first.data.title}</span></a></h3>
       <Verses body={first.body!} verses={1} />
     </div>
     <div class="go"><a class="pill solid" href="/poems/">All {poems.length} poems</a></div>

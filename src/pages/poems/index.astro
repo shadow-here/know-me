@@ -3,8 +3,15 @@ import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import { poems } from '../../data/content';
 import { thoughts } from '../../data/thoughts';
+
+const small = import.meta.glob<string>('../../art/small/*', { eager: true, query: '?url', import: 'default' });
+const look = ({ ground, ink, art }: (typeof poems)[number]['data']) => {
+  const picture = art && small[`../../art/small/${art}`];
+  return `--ground:${ground};--tone:${ink}` + (picture ? `;--art:url("${picture}")` : '');
+};
 ---
 <Page title="Poems" mood="personal" description="Poems by Annepu Sagar. Each one opens into its own picture and colours.">
+  <div class="peeks" slot="beside" aria-hidden="true">{poems.map(({ data }) => <i class:list={[data.art && 'drawn']} style={look(data)}></i>)}</div>
   <Section form="nib" mood="personal" class="intro short">
     <h1>Poems</h1>
     <p>Choose a title. The page changes to suit the poem.</p>
@@ -20,4 +27,15 @@ import { thoughts } from '../../data/thoughts';
       {thoughts.map((lines) => <li><p>{lines.map((l) => <span>{l.replaceAll("'", '’')}</span>)}</p></li>)}
     </ul>
   </Section>
+  <script>
+    // Pointing at a title shows a glimpse of its colours and picture.
+    const list = document.querySelector('.titles')!;
+    const links = [...list.querySelectorAll('a')];
+    const peeks = [...document.querySelectorAll('.peeks i')];
+    const show = (a?: Element | null) => peeks.forEach((p, i) => p.classList.toggle('on', links[i] === a));
+    list.addEventListener('pointerover', (e) => show((e.target as Element).closest('a')));
+    list.addEventListener('pointerleave', () => show());
+    list.addEventListener('focusin', (e) => (e.target as Element).matches(':focus-visible') && show(e.target as Element));
+    list.addEventListener('focusout', () => show());
+  </script>
 </Page>

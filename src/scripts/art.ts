@@ -1,7 +1,12 @@
 // Prints a poem's picture: ink dots grow outwards from where the title was clicked until they join up.
 // The picture itself is a mask on the box, so the dots only show where there is a line.
 const box = document.querySelector<HTMLElement>('.art');
-if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) print(box);
+if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // On a slow connection, wait for the picture so the ink never spreads over nothing.
+  const picture = new Image();
+  picture.src = box.style.getPropertyValue('--art').replace(/^\s*url\(["']?|["']?\)\s*$/g, '');
+  picture.decode().catch(() => {}).then(() => print(box));
+}
 
 function print(box: HTMLElement) {
   const { width, height, left, top } = box.getBoundingClientRect();

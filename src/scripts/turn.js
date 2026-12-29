@@ -4,8 +4,8 @@
   const isPoem = (url) => /\/poems\/[^/]+\/(index\.html)?$/.test(new URL(url, location.href).pathname);
   const titleFor = (url) => {
     const path = new URL(url).pathname;
-    const link = [...document.querySelectorAll('.titles a, a.title')].find((a) => new URL(a.href).pathname === path);
-    return link && (link.querySelector('.title') ?? link);
+    const link = [...document.querySelectorAll('.titles a')].find((a) => new URL(a.href).pathname === path);
+    return link?.querySelector('.title');
   };
   const spot = (x, y) => (root.style.setProperty('--x', `${x * 100}%`), root.style.setProperty('--y', `${y * 100}%`));
 
@@ -21,7 +21,7 @@
   if (isPoem(location.href)) try { spot(...JSON.parse(sessionStorage.getItem('spot'))); } catch {}
 
   // A browser may skip the animation, for example in a background tab. That is fine.
-  const quiet = (t) => [t.ready, t.finished].forEach((p) => p.catch(() => {}));
+  const quiet = (t) => [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
 
   addEventListener('pageswap', (e) => {
     if (e.viewTransition) quiet(e.viewTransition);

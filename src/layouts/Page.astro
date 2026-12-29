@@ -44,6 +44,7 @@ const full = title ? `${title}, ${name}` : name;
         <slot name="behind" />
         <aside>
           <canvas id="symbol" role="img" aria-label="A picture made of dots that changes with each part of the page."></canvas>
+          <slot name="beside" />
         </aside>
         <main>
           <slot />

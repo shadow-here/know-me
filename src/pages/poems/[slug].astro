@@ -5,9 +5,12 @@ import { poems } from '../../data/content';
 import fit from '../../scripts/fit.js?raw';
 
 export const getStaticPaths = () =>
-  poems.map((poem, i) => ({ params: { slug: poem.id }, props: { poem, next: poems[(i + 1) % poems.length]! } }));
+  poems.map((poem, i) => ({
+    params: { slug: poem.id },
+    props: { poem, next: poems[(i + 1) % poems.length]!, prev: poems.at(i - 1)! },
+  }));
 
-const { poem, next } = Astro.props;
+const { poem, next, prev } = Astro.props;
 const { title, art, alt, ground, ink, year } = poem.data;
 const curl = (s: string) => s.replaceAll("'", '’');
 const pictures = import.meta.glob<string>('../../art/*', { eager: true, query: '?url', import: 'default' });
@@ -22,11 +25,13 @@ const picture = art && pictures[`../../art/${art}`];
       {year && <p class="year">{year}</p>}
     </div>
     <div class="turn">
+      <a href={`/poems/${prev.id}/`} rel="prev" aria-label={`Previous: ${curl(prev.data.title)}`}>Previous</a>
       <a href="/poems/">All poems</a>
       {!picture && <span class="todo">Artwork to come</span>}
-      <a href={`/poems/${next.id}/`}>Next: {curl(next.data.title)}</a>
+      <a href={`/poems/${next.id}/`} rel="next">Next: {curl(next.data.title)}</a>
     </div>
   </article>
   <script is:inline set:html={fit} />
   <script src="../../scripts/art.ts"></script>
+  <script src="../../scripts/step.ts"></script>
 </Page>
