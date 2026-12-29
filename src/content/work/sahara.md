@@ -26,5 +26,4 @@ did:
 team: For Your Eyes Only, at Rungta College of Engineering and Technology
 against: Letting the AI prescribe on its own. It only drafts, and a doctor approves or rejects every medicine.
 result: Sahara won CodeUtsava 9.0, the hackathon at NIT Raipur.
-todo: [Screens of both products]
 ---

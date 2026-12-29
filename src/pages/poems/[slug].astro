@@ -27,7 +27,6 @@ const picture = art && pictures[`../../art/${art}`];
     <div class="turn">
       <a href={`/poems/${prev.id}/`} rel="prev" aria-label={`Previous: ${curl(prev.data.title)}`}>Previous</a>
       <a href="/poems/">All poems</a>
-      {!picture && <span class="todo">Artwork to come</span>}
       <a href={`/poems/${next.id}/`} rel="next">Next: {curl(next.data.title)}</a>
     </div>
   </article>

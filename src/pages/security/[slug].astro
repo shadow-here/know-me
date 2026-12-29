@@ -3,7 +3,6 @@ import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import Figures from '../../components/Figures.astro';
-import Todo from '../../components/Todo.astro';
 import { labs } from '../../data/content';
 
 export const getStaticPaths = () =>
@@ -25,7 +24,6 @@ const { Content } = await render(lab);
     <Figures items={l.figures} />
     <p class="tools">{l.tools}</p>
     <div class="go"><a class="pill solid" href={l.href}>View on GitHub</a></div>
-    <Todo items={l.todo} />
   </Section>
   <Section form={l.form} mood="security" class="prose">
     <Content />

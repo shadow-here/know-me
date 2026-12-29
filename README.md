@@ -24,9 +24,10 @@ Then open http://localhost:4321.
 | Poems | `src/content/poems` |
 | Poem artworks | `src/art` |
 | Short thoughts | `src/data/thoughts.ts` |
+| Coffee photos | `src/coffee`, listed in `src/data/coffee.ts` |
 | Brews | `src/content/brews` |
 
-To add a brew, add a new file next to the first one and remove `placeholder: true`.
+To add a brew, fill in `src/content/brews/first-brew.md` and remove `draft: true`, or add a new file next to it. The brew log shows once there is one.
 
 To add a poem, copy a file in `src/content/poems` and change the top part:
 

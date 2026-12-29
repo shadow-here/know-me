@@ -4,19 +4,21 @@ import Section from '../components/Section.astro';
 import Brew from '../components/Brew.astro';
 import Verses from '../components/Verses.astro';
 import { poems, brews } from '../data/content';
+import { me } from '../data/home';
+import { coffees } from '../data/coffee';
 const first = poems[0]!;
 ---
 <Page
   title="Personal"
   mood="personal"
-  description="Poems, home brewing and a log of recent coffees."
+  description="Poems and home brewing."
 >
   <Section form="nib" mood="personal" class="intro short">
     <h1>Poems and coffee</h1>
-    <p>Two things I do slowly. I write poems, and I brew coffee at home, changing one thing at a time until it tastes right.</p>
+    <p>I write poems, and I brew my own coffee at home.</p>
     <div class="go">
       <a class="pill solid" href="/poems/">Read the poems</a>
-      <a class="pill" href="#coffee">See the brews</a>
+      <a class="pill" href="#coffee">Coffee</a>
     </div>
   </Section>
 
@@ -30,19 +32,15 @@ const first = poems[0]!;
   </Section>
 
   <Section id="coffee" form="bean" mood="personal" picture>
-    <div class="stop"><h2>How I got into coffee</h2></div>
-    <div class="clock">
-      <div class="photo"><span class="todo">Photo of your coffee setup to come</span></div>
-      <div>
-        <p class="lead flush">A few lines go here: the first cup that made you curious, what you brew with now, and what you're still trying to get right.</p>
-        <p class="gap"><span class="todo">Your coffee story to come</span></p>
-      </div>
-    </div>
+    <div class="stop"><h2>I'm also a home brewer</h2></div>
+    <p class="lead">Some of my coffees. There are more <a href={me.instagram}>on Instagram</a>.</p>
+    <ul class="shots">{coffees.map((c) => <li><img src={c.src} alt={c.alt} width="720" height="900" loading="lazy" decoding="async" /></li>)}</ul>
   </Section>
 
-  <Section id="brews" form="cup" mood="personal" picture>
-    <div class="stop"><h2>Brew log</h2></div>
-    <p class="lead">The same eight notes for every cup, so I can tell what changed.</p>
-    <div class="cards">{brews.map((brew) => <Brew brew={brew} />)}</div>
-  </Section>
+  {brews.length > 0 && (
+    <Section id="brews" form="cup" mood="personal" picture>
+      <div class="stop"><h2>Brew log</h2></div>
+      <div class="cards">{brews.map((brew) => <Brew brew={brew} />)}</div>
+    </Section>
+  )}
 </Page>

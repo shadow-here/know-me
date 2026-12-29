@@ -17,5 +17,4 @@ did:
   - [Real pay cycles, "Handles a month that runs from the 25th to the 24th, or a salary that comes late."]
   - [Private by design, "Keeps the data on the phone, with no account and no server holding it."]
 result: A live app that installs on a phone and works offline.
-todo: [Confirm this is your own project]
 ---

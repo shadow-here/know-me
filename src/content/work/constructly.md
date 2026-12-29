@@ -17,5 +17,4 @@ result: The app launched, with 10+ property owners and contractors signed up as 
 stopped: Construction is unorganised for a reason. It is close to impossible to organise, so we stopped and rebuilt the idea as HomeForge.
 different: Take on fewer new things at once. I noticed we were chasing too many.
 led: { label: See HomeForge, href: /work/homeforge/ }
-todo: [Screens of the app]
 ---

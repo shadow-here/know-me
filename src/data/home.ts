@@ -6,6 +6,7 @@ export const me = {
   email: 'sagar.annepu.edu@gmail.com',
   linkedin: 'https://www.linkedin.com/in/a-sagar-716b04215',
   github: 'https://github.com/shadow-here',
+  instagram: 'https://www.instagram.com/sagar.sire/',
   resume: '/annepu-sagar-resume.pdf',
 };
 

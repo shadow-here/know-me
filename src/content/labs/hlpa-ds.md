@@ -9,14 +9,13 @@ figures:
   - ["10", detection rules]
   - ["53", automated tests]
 href: https://github.com/shadow-here/HLPA-DS
-todo: [Team members and my part in the project]
 ---
 
 ## The idea
 
 A honeypot is a fake target. Nobody has a good reason to touch it, so any visit is worth a look. This system runs several and turns what happens into alerts a person can investigate.
 
-It was an academic major project. It adds to a firewall and monitoring; it doesn't replace them.
+It was a major project at college, made in a team. It adds to a firewall and monitoring; it doesn't replace them.
 
 ## The decoys
 

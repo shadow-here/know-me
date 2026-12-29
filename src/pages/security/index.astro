@@ -2,7 +2,6 @@
 import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import Figures from '../../components/Figures.astro';
-import Todo from '../../components/Todo.astro';
 import { security, certificate } from '../../data/home';
 import { labs } from '../../data/content';
 ---
@@ -48,7 +47,6 @@ import { labs } from '../../data/content';
         <a class="pill solid" href={`/security/${id}/`}>Read the write-up<span class="hidden">: {l.name}</span></a>
         <a class="pill" href={l.href}>View on GitHub<span class="hidden">: {l.name}</span></a>
       </div>
-      <Todo items={l.todo} />
     </Section>
   ))}
 

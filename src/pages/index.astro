@@ -2,12 +2,13 @@
 import Page from '../layouts/Page.astro';
 import Section from '../components/Section.astro';
 import Figures from '../components/Figures.astro';
-import Brew from '../components/Brew.astro';
 import Verses from '../components/Verses.astro';
 import { me, intro, principles, security, wins, certificate } from '../data/home';
-import { projects, labs, poems, brews } from '../data/content';
+import { projects, labs, poems } from '../data/content';
+import { coffees } from '../data/coffee';
 const featured = projects.filter((p) => p.data.featured);
 const poem = poems[0]!;
+const coffee = coffees[1]!;
 ---
 <Page
   description={`${me.name.join(' ')} works in a founder's office across research, product and strategy, and builds hands-on security labs.`}
@@ -80,7 +81,7 @@ const poem = poems[0]!;
         <h3 class="titles"><a href={`/poems/${poem.id}/`} style={`--ground:${poem.data.ground}`}><span class="title">{poem.data.title}</span></a></h3>
         <Verses body={poem.body!} verses={1} />
       </div>
-      {brews[0] && <Brew brew={brews[0]} />}
+      <a class="shot" href="/personal/#coffee"><img src={coffee.src} alt={`My coffees: ${coffee.alt}`} width="720" height="900" loading="lazy" decoding="async" /></a>
     </div>
     <div class="go"><a class="pill solid" href="/poems/">All poems</a><a class="pill" href="/personal/">Poems and coffee</a></div>
   </Section>

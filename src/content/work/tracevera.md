@@ -2,7 +2,7 @@
 order: 7
 name: TraceVera
 form: bridge
-role: Hackathon project
+role: Product management and smart contracts
 dates: October 2024
 summary: A blockchain app for following public building money, where contractors are paid only once the work is checked.
 figures:
@@ -15,6 +15,9 @@ works:
   - [Paid on proof, "Money is released only when progress is checked and everyone agrees."]
   - [Beyond building, "The same idea could follow welfare money, such as school midday meals."]
 demo: true
+did:
+  - [Product, "Designed the whole product: which features it has and how each part works."]
+  - [Smart contracts, Wrote some of the smart contracts.]
 team: The Obsidian Coders
 result: We took it to HackIndia Ignite'24, the national final. We didn't win, because we got the presentation wrong.
 different: Get the presentation right. We improved ours for the next year's final, and won it with FamilyGraph.

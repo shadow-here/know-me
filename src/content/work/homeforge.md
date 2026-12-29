@@ -18,5 +18,4 @@ did:
   - [Operations, "Ran the service day to day, balancing supply and demand."]
 result: It earned revenue in its first two months. 20+ verified professionals joined, average time to book fell by 70%, and customers rated the service 4.5 out of 5.
 stopped: College. We were in the early years of our degrees, and our studies had to come first.
-todo: [Screens of the app]
 ---

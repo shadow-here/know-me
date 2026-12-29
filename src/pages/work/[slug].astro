@@ -2,7 +2,6 @@
 import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import Figures from '../../components/Figures.astro';
-import Todo from '../../components/Todo.astro';
 import Outcome from '../../components/Outcome.astro';
 import Signoff from '../../components/Signoff.astro';
 import { projects } from '../../data/content';
@@ -25,13 +24,12 @@ const p = project.data;
     <Figures items={p.figures} />
     {p.skills.length > 0 && <ul class="skills">{p.skills.map((s) => <li>{s}</li>)}</ul>}
     {p.links.length > 0 && <div class="go">{p.links.map((l) => <a class="pill" href={l.href}>{l.label}</a>)}</div>}
-    <Todo items={p.todo} />
   </Section>
   <Section form={p.form} class="parts">
     <div class="part stop">
       <h2>The problem</h2>
       <div>
-        {p.problem ? <p class="big">{p.problem}</p> : <span class="todo">To come: the problem in one or two lines</span>}
+        <p class="big">{p.problem}</p>
         {p.source && <p class="note"><a href={p.source.href}>{p.source.label}</a></p>}
       </div>
     </div>
