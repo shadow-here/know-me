@@ -6,12 +6,13 @@ export const me = {
   email: 'sagar.annepu.edu@gmail.com',
   linkedin: 'https://www.linkedin.com/in/a-sagar-716b04215',
   github: 'https://github.com/shadow-here',
+  resume: '/annepu-sagar-resume.pdf',
 };
 
 export const intro = {
   headline: "I turn a founder's idea into something you can build, sell and defend.",
   about:
-    "I work in the founder's office at Off Loop, across research, product, strategy and fundraising. I'm also a Certified Ethical Hacker and a final-year computer science student in Bhilai, India.",
+    "I work in the founder's office at Off_Loop, across research, product, strategy and fundraising. I'm also a Certified Ethical Hacker and a final-year computer science student in Bhilai, India.",
 };
 
 export const principles = [
@@ -24,19 +25,19 @@ export const principles = [
   {
     title: 'Read widely, explain simply',
     text: 'I do the deep reading so nobody else has to, then hand over the one page that matters.',
-    proof: '50+ research papers and datasets turned into one guide a beginner can follow, at Off Loop.',
+    proof: '50+ research papers and datasets turned into one guide a beginner can follow, at Off_Loop.',
     href: '/work/off-loop/',
   },
   {
     title: 'Show the working',
     text: 'I build estimates from the bottom up, so they still hold when someone questions them.',
-    proof: 'Bottom-up market sizing at Off Loop.',
+    proof: 'Bottom-up market sizing at Off_Loop.',
     href: '/work/off-loop/',
   },
   {
     title: 'Cut before adding',
     text: 'Deciding what to leave out keeps a product affordable, and easy to explain.',
-    proof: 'Product definition at Off Loop, including what not to build.',
+    proof: 'Product definition at Off_Loop, including what not to build.',
     href: '/work/off-loop/',
   },
   {

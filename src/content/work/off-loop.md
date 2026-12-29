@@ -1,6 +1,6 @@
 ---
 order: 1
-name: Off Loop
+name: Off_Loop
 form: bulb
 featured: true
 role: Founder's Office Intern
@@ -15,6 +15,6 @@ did:
   - [Market sizing, "Built an estimate from the bottom up, and checked the bigger market numbers behind it."]
   - [Vendor sourcing, "Ran sourcing from first request to quote."]
   - [Team management, "Managed two design interns alongside my own research, strategy and fundraising work."]
-against: The products, prices and choices belong to Off Loop, so they stay off this site. I'm happy to talk about how I approach decisions like these.
+against: The products, prices and choices belong to Off_Loop, so they stay off this site. I'm happy to talk about how I approach decisions like these.
 result: A market estimate that can be defended line by line, and one clear guide in place of 50+ papers.
 ---

@@ -37,3 +37,5 @@ To add a poem, copy a file in `src/content/poems` and change the top part:
 A picture in `src/art` is a transparent WebP that holds only the ink. The page colours it with `ink`. `src/art/small` holds a 480px wide copy with the same name, shown when someone points at the title.
 
 On a poem page, the left and right arrow keys move between poems, and so does swiping on a phone.
+
+The Resume button opens `public/annepu-sagar-resume.pdf`. Replace that file to update it.

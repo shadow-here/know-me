@@ -12,6 +12,6 @@ for (const file of files) {
   const up = '../'.repeat(file.split(/[\\/]/).length - 1) || './';
   const path = join('dist-preview', file);
   const html = await readFile(path, 'utf8');
-  await writeFile(path, html.replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (_, to, hash = '') => `href="${up}${to}index.html${hash}"`));
+  await writeFile(path, html.replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (_, to, hash = '') => `href="${up}${to}${/\.\w+$/.test(to) ? '' : 'index.html'}${hash}"`));
 }
 console.log(files.map((f) => f.replaceAll('\\', '/')).join('\n'));
