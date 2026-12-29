@@ -24,6 +24,6 @@ did:
   - [Product, Decided which features went in and which stayed out.]
 team: For Your Eyes Only, a team from Chhattisgarh
 against: Predicting a child's traits from the parents' traits. I built it, then left it out, because biology doesn't let you work that out accurately.
-result: First place nationally at HackIndia Ignite'25, in the SingularityNET track. Our aim is to grow it into a family research tool that anyone can use.
+result: First place nationally at HackIndia Ignite'25, in the SingularityNET track. The year before, we got the presentation wrong with TraceVera, so we fixed that first. Our aim is to grow it into a family research tool that anyone can use.
 todo: [Demo video or code link]
 ---

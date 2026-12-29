@@ -24,8 +24,17 @@ const { p, next } = Astro.props;
   <h2>The result</h2>
   <div>{p.result ? <p class="big">{p.result}</p> : <span class="todo">To come: what happened in the end</span>}</div>
 </div>
+{p.stopped && (
+  <div class="part stop">
+    <h2>Why it stopped</h2>
+    <p>{p.stopped}</p>
+  </div>
+)}
 <div class="part stop">
   <h2>What I would do differently</h2>
-  <div>{p.different ? <p>{p.different}</p> : <span class="todo">To come: the lesson you took from it</span>}</div>
+  <div>
+    {p.different ? <p>{p.different}</p> : <span class="todo">To come: the lesson you took from it</span>}
+    {p.led && <p class="note"><a href={p.led.href}>{p.led.label}</a></p>}
+  </div>
 </div>
 <a class="next" href={`/work/${next.id}/`}><span>Next project</span><b>{next.data.name}</b></a>

@@ -19,7 +19,7 @@ export const principles = [
   {
     title: 'Make the vague concrete',
     text: 'I take a loose idea and turn it into a plan people can act on: what to build first, who it is for, and how it pays for itself.',
-    proof: 'HomeForge, taken from an idea to a marketplace with 20+ verified professionals.',
+    proof: 'HomeForge, taken from an idea to a marketplace that earned revenue in its first two months.',
     href: '/work/homeforge/',
   },
   {

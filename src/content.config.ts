@@ -20,7 +20,8 @@ export const collections = {
       works: pairs, flow: pairs, demo: z.boolean().default(false), did: pairs,
       team: z.string().optional(),
       against: z.string().optional(),
-      result: z.string().optional(), different: z.string().optional(), todo,
+      result: z.string().optional(), stopped: z.string().optional(),
+      different: z.string().optional(), led: z.object({ label: z.string(), href: z.string().startsWith('/') }).optional(), todo,
     }),
   }),
   labs: defineCollection({

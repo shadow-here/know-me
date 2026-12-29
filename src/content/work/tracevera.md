@@ -2,7 +2,7 @@
 order: 7
 name: TraceVera
 form: bridge
-role: Team project
+role: Hackathon project
 dates: October 2024
 summary: A blockchain app for following public building money, where contractors are paid only once the work is checked.
 figures:
@@ -16,5 +16,7 @@ works:
   - [Beyond building, "The same idea could follow welfare money, such as school midday meals."]
 demo: true
 team: The Obsidian Coders
-todo: [Where it was presented]
+result: We took it to HackIndia Ignite'24, the national final. We didn't win, because we got the presentation wrong.
+different: Get the presentation right. We improved ours for the next year's final, and won it with FamilyGraph.
+led: { label: See FamilyGraph, href: /work/familygraph/ }
 ---
