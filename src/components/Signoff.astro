@@ -1,0 +1,36 @@
+---
+// TraceVera's idea as a small demo: a bridge gets built only as each part is signed for and paid.
+import { FORMS } from '../lib/forms';
+const parts = ['Foundations', 'Towers', 'Cables', 'Road'];
+const signers = ['Official', 'Contractor', 'Inspector'];
+const partOf = (x: number, y: number) => {
+  if (y > 282) return 0;
+  if (y > 243) return 3;
+  const dx = Math.abs(x - 200);
+  return dx > 86 && dx < 116 ? 1 : 2;
+};
+const seen = new Set<string>();
+const dots = FORMS.bridge.filter(({ x, y }) => !seen.has(`${x},${y}`) && seen.add(`${x},${y}`));
+const n = (v: number) => +v.toFixed(1);
+---
+<div class="part stop">
+  <div>
+    <h2>Try the idea</h2>
+    <p class="note">A small demo of the idea, with invented numbers.</p>
+  </div>
+  <div id="signoff" class="signoff">
+    <p>A town has ₹1 crore for a bridge, split into four payments. Each one is released only when all three people have signed.</p>
+    <svg viewBox="14 72 372 266" aria-hidden="true">
+      {parts.map((_, i) => (
+        <g>{dots.filter((d) => partOf(d.x, d.y) === i).map((d) => <circle cx={n(d.x)} cy={n(d.y)} r={n(d.r)} style={`--d:${Math.round(d.x * 2.2)}ms`} />)}</g>
+      ))}
+    </svg>
+    <div class="go">
+      {signers.map((s) => <button type="button" class="pill" aria-pressed="false">{s}</button>)}
+      <button type="button" class="pill again" hidden>Build it again</button>
+    </div>
+    <p role="status">Foundations: 3 signatures needed.</p>
+    <ol class="ledger">{parts.map((s) => <li><b>{s}</b><span>Waiting</span></li>)}</ol>
+  </div>
+</div>
+<script src="../scripts/signoff.ts"></script>

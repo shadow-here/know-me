@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 name: Constructly
 form: tower
 role: Co-Founder and Technical Product Manager

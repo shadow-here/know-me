@@ -4,7 +4,7 @@
 
 export type Dot = { x: number; y: number; z: number; r: number };
 export const FORM_NAMES = [
-  'graph', 'shield', 'trophy', 'bean', 'bulb', 'house', 'tower', 'heart', 'coin', 'hive', 'nib', 'cup',
+  'graph', 'shield', 'trophy', 'bean', 'bulb', 'house', 'tower', 'heart', 'coin', 'hive', 'nib', 'cup', 'bridge', 'envelope',
 ] as const;
 export type FormName = (typeof FORM_NAMES)[number];
 
@@ -154,6 +154,26 @@ const cup = () =>
     return bowl || handle || saucer || steam;
   });
 
+const bridge = () =>
+  fill((x, y) => {
+    const dx = Math.abs(x - 200);
+    const row = (n: number) => 200 + n * PITCH * 0.866;
+    const road = y > row(3.5) && y < row(6.5);
+    const pillar = dx > 86 && dx < 116 && y > 76 && y < 330;
+    // The cable hangs between the pillars, then runs down to each end of the road.
+    const cable = dx < 101 ? 88 + 128 * (1 - (dx / 101) ** 2) : 88 + 1.42 * (dx - 101);
+    const rope = Math.abs(y - cable) < 10 && y < row(4);
+    const hanger = y > cable && y < row(4) && dx < 180 && Math.abs((dx + 21.75) % 43.5 - 21.75) < 5;
+    return dx < 176 && (road || pillar || rope || hanger);
+  });
+
+const envelope = () =>
+  fill((x, y) => {
+    const body = Math.abs(x - 200) < 154 && y > 96 && y < 306;
+    const flap = toLine(x, y, [[40, 92], [200, 222], [360, 92]]) < 10;
+    return body && !flap;
+  });
+
 /** A network in 3D: eleven people, projects or ideas, and the links between them. */
 function graph(): Dot[] {
   const nodes: [number, number, number, number][] = [
@@ -196,7 +216,7 @@ function graph(): Dot[] {
 function build(): Record<FormName, Dot[]> {
   const raw: Record<FormName, Dot[]> = {
     graph: graph(), shield: shield(), trophy: trophy(), bean: bean(), bulb: bulb(), house: house(),
-    tower: tower(), heart: heart(), coin: coin(), hive: hive(), nib: nib(), cup: cup(),
+    tower: tower(), heart: heart(), coin: coin(), hive: hive(), nib: nib(), cup: cup(), bridge: bridge(), envelope: envelope(),
   };
   const count = Math.max(...Object.values(raw).map((d) => d.length));
   const even = (dots: Dot[]) => {

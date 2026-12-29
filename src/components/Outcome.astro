@@ -1,0 +1,31 @@
+---
+// The second half of a case study: my own part, and what came of it.
+import type { CollectionEntry } from 'astro:content';
+interface Props { p: CollectionEntry<'work'>['data']; next: CollectionEntry<'work'> }
+const { p, next } = Astro.props;
+---
+<div class="part stop">
+  <h2>What I did</h2>
+  {p.did.length > 0
+    ? <dl class="did">{p.did.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    : <div><span class="todo">To come: my own part in the team</span></div>}
+</div>
+{p.team && (
+  <div class="part stop">
+    <h2>The team</h2>
+    <p>{p.team}.</p>
+  </div>
+)}
+<div class="part stop">
+  <h2>What I decided against</h2>
+  <div>{p.against ? <p>{p.against}</p> : <span class="todo">To come: one thing you chose not to do, and why</span>}</div>
+</div>
+<div class="part stop">
+  <h2>The result</h2>
+  <div>{p.result ? <p class="big">{p.result}</p> : <span class="todo">To come: what happened in the end</span>}</div>
+</div>
+<div class="part stop">
+  <h2>What I would do differently</h2>
+  <div>{p.different ? <p>{p.different}</p> : <span class="todo">To come: the lesson you took from it</span>}</div>
+</div>
+<a class="next" href={`/work/${next.id}/`}><span>Next project</span><b>{next.data.name}</b></a>

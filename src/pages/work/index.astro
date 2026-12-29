@@ -10,7 +10,7 @@ import { projects } from '../../data/content';
 >
   <Section form="graph" class="intro short">
     <h1>Work</h1>
-    <p>A founder's office role, two startups of my own and three projects. Each one opens to the problem, what I did and what came of it.</p>
+    <p>A founder's office role, two startups of my own and five projects. Each one opens to the problem, what I did and what came of it.</p>
     <ul class="index">
       {projects.map(({ id, data: p }) => <li><a href={`/work/${id}/`}><b>{p.name}</b><span>{p.role}</span></a></li>)}
     </ul>

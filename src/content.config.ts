@@ -15,7 +15,11 @@ export const collections = {
     schema: z.object({
       order: z.number(), name: z.string(), form, role: z.string(), dates: z.string(), summary: z.string(),
       featured: z.boolean().default(false), skills: z.array(z.string()).default([]), figures: pairs, links,
-      problem: z.string().optional(), did: pairs, flow: pairs, against: z.string().optional(),
+      // works: what the whole team made. did: only my own part.
+      problem: z.string().optional(), source: z.object({ label: z.string(), href: z.string().url() }).optional(),
+      works: pairs, flow: pairs, demo: z.boolean().default(false), did: pairs,
+      team: z.string().optional(),
+      against: z.string().optional(),
       result: z.string().optional(), different: z.string().optional(), todo,
     }),
   }),

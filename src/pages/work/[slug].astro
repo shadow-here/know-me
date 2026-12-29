@@ -3,6 +3,8 @@ import Page from '../../layouts/Page.astro';
 import Section from '../../components/Section.astro';
 import Figures from '../../components/Figures.astro';
 import Todo from '../../components/Todo.astro';
+import Outcome from '../../components/Outcome.astro';
+import Signoff from '../../components/Signoff.astro';
 import { projects } from '../../data/content';
 
 export const getStaticPaths = () =>
@@ -28,25 +30,24 @@ const p = project.data;
   <Section form={p.form} class="parts">
     <div class="part stop">
       <h2>The problem</h2>
-      <div>{p.problem ? <p class="big">{p.problem}</p> : <span class="todo">To come: the problem in one or two lines</span>}</div>
+      <div>
+        {p.problem ? <p class="big">{p.problem}</p> : <span class="todo">To come: the problem in one or two lines</span>}
+        {p.source && <p class="note"><a href={p.source.href}>{p.source.label}</a></p>}
+      </div>
     </div>
-    <div class="part stop">
-      <h2>What I did</h2>
-      <dl class="did">{p.did.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-    </div>
-    {p.flow.length > 0 && <ol class="steps">{p.flow.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
-    <div class="part stop">
-      <h2>What I decided against</h2>
-      <div>{p.against ? <p>{p.against}</p> : <span class="todo">To come: one thing you chose not to do, and why</span>}</div>
-    </div>
-    <div class="part stop">
-      <h2>The result</h2>
-      <div>{p.result ? <p class="big">{p.result}</p> : <span class="todo">To come: what happened in the end</span>}</div>
-    </div>
-    <div class="part stop">
-      <h2>What I would do differently</h2>
-      <div>{p.different ? <p>{p.different}</p> : <span class="todo">To come: the lesson you took from it</span>}</div>
-    </div>
-    <a class="next" href={`/work/${next.id}/`}><span>Next project</span><b>{next.data.name}</b></a>
+    {p.works.length > 0 && (
+      <div class="part stop">
+        <h2>How it works</h2>
+        <dl class="did">{p.works.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+      </div>
+    )}
+    {p.flow.length > 0 && <ol class="steps" style={`--n:${p.flow.length}`}>{p.flow.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
+    {!p.demo && <Outcome p={p} next={next} />}
   </Section>
+  {p.demo && (
+    <Fragment>
+      <Section form="coin" class="parts more"><Signoff /></Section>
+      <Section form={p.form} class="parts more"><Outcome p={p} next={next} /></Section>
+    </Fragment>
+  )}
 </Page>

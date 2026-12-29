@@ -176,7 +176,25 @@ main > .project { min-height: 88vh; display: flex; flex-direction: column; justi
 .did { display: grid; gap: 20px; }
 .did dt { font-weight: 640; font-size: 19px; letter-spacing: -0.015em; }
 .did dd { max-width: 34em; }
-.parts .steps { margin: 0 0 clamp(64px, 11vh, 120px); grid-template-columns: repeat(3, 1fr); }
+.parts .steps { margin: 0 0 clamp(64px, 11vh, 120px); grid-template-columns: repeat(var(--n, 3), 1fr); }
+.parts.more { padding-top: 0; }
+.parts:has(+ .more) { padding-bottom: 0; }
+.note { margin-top: 12px; color: var(--quiet); font-size: 15px; }
+
+/* The sign-off demo: dots stay faint until their part of the bridge is paid for */
+.signoff svg { display: block; width: min(100%, 420px); margin-top: 24px; }
+.signoff circle { fill: currentColor; transition: opacity 0.4s var(--d); }
+.signoff.on g:not(.built) circle { opacity: 0.14; transition: none; }
+.signoff .go { gap: 8px; margin-top: 20px; }
+.signoff:not(.on) .go, .signoff:not(.on) [role='status'], .signoff [hidden] { display: none; }
+.signoff .pill { padding: 0 18px; }
+.signoff .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.signoff [role='status'] { margin: 14px 0 12px; min-height: 3em; font-weight: 600; }
+.ledger { max-width: 420px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.ledger li { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule); padding: 7px 0 8px; }
+.ledger b { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .signoff circle { transition: none; } }
+
 .next { display: block; border-top: 1px solid var(--ink); padding-top: 22px; text-decoration: none; }
 .next span { display: block; font-weight: 600; font-size: 15px; }
 .next b { display: block; margin-top: 8px; font-size: clamp(36px, 5.5vw, 92px); font-weight: 640; letter-spacing: -0.045em; line-height: 1; }

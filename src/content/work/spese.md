@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 8
 name: Spese
 form: coin
 role: Personal project

@@ -36,9 +36,9 @@ export const principles = [
   },
   {
     title: 'Cut before adding',
-    text: 'Deciding what to leave out keeps a product affordable, and easy to explain.',
-    proof: 'Product definition at Off_Loop, including what not to build.',
-    href: '/work/off-loop/',
+    text: 'Deciding what to leave out keeps a product honest, affordable and easy to explain.',
+    proof: "In FamilyGraph I built a trait predictor, then left it out because it couldn't be accurate.",
+    href: '/work/familygraph/',
   },
   {
     title: 'Attack it, then fix it',
@@ -80,8 +80,8 @@ export const security = {
 
 export const wins = [
   ["BGI'25 Global Hackathon", 'Winner', ''],
-  ["HackIndia Ignite'25, National", 'Winner', 'SingularityNET track'],
-  ['CodeUtsava 9.0, NIT Raipur', 'Winner', ''],
+  ["HackIndia Ignite'25, National", 'Winner', 'With FamilyGraph, in the SingularityNET track'],
+  ['CodeUtsava 9.0, NIT Raipur', 'Winner', 'With Sahara, blood pressure care for elderly patients'],
   ["HackIndia Spark'25", 'Winner', 'SingularityNET track'],
   ["HackIndia Spark'24", '1st runner-up', 'Web3 track'],
 ];
