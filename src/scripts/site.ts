@@ -9,14 +9,22 @@ const forms: FormName[] = own[0] === 'graph' ? own : ['graph', ...own];
 const lead = forms.length - own.length;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const ease = (t: number) => t * t * (3 - 2 * t);
+// How far the network has turned.
+const turned = (time: number) => (still.matches ? 0.35 : 0.35 + time * 0.00016 + scrollY * 0.0011);
 
 /* Page mood: the section across the middle of the screen sets the colours. */
 function mood() {
   const mid = innerHeight * 0.55;
   if (!sections.length) return;
   const now = sections.findLast((s) => s.getBoundingClientRect().top <= mid) ?? sections[0]!;
-  const next = now.dataset.mood ?? 'work';
+  // During the game the opening section takes the colours of the wall.
+  const next = (now === sections[0] && document.body.dataset.wall) || (now.dataset.mood ?? 'work');
   if (document.body.dataset.mood !== next) document.body.dataset.mood = next;
+  // On wide screens the dot picture stays, so the button or score under it fades as the opening scrolls by.
+  const away = wide.matches ? clamp((innerHeight * 0.95 - sections[0]!.getBoundingClientRect().bottom) / (innerHeight * 0.55)) : 0;
+  document.querySelector<HTMLElement>('aside')?.style.setProperty('--away', away.toFixed(3));
+  document.body.classList.toggle('going', away > 0);
+  document.body.classList.toggle('past', away === 1);
 }
 addEventListener('scroll', mood, { passive: true });
 addEventListener('resize', mood);
@@ -53,7 +61,7 @@ function symbol(canvas: HTMLCanvasElement) {
     const j = Math.min(i + 1, forms.length - 1);
     const t = at - i;
     const from = FORMS[forms[i]!], to = FORMS[forms[j]!];
-    const angle = calm ? 0.35 : 0.35 + time * 0.00016 + scrollY * 0.0011;
+    const angle = turned(time);
     const turning = !calm && (forms[i] === 'graph' || (t > 0 && forms[j] === 'graph'));
     const colour = getComputedStyle(document.body).color;
 
@@ -114,6 +122,14 @@ function symbol(canvas: HTMLCanvasElement) {
   });
   canvas.addEventListener('pointerleave', () => (pushing = false));
 }
+
+/* The game on the home page: the network's dots become a wall, and the broken ones build the next. It loads when Play is pressed. */
+const play = document.querySelector<HTMLButtonElement>('#play');
+play?.addEventListener('click', async () => {
+  const { start } = await import('./wall');
+  const dots = (name: FormName) => [...new Map(FORMS[name].map((d) => [`${d.x},${d.y},${d.z}`, d])).values()];
+  start({ aside: play.closest('aside')!, picture: canvas!, play, dots, turn: project, turned, tint: mood });
+});
 
 /* Headings settle into place and their dot on the line fills in. */
 const seen = new IntersectionObserver(

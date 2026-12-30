@@ -12,5 +12,13 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   build: { inlineStylesheets: preview ? 'always' : 'auto' },
   outDir: preview ? './dist-preview' : './dist',
-  vite: { build: { assetsInlineLimit: preview ? 5_000_000 : 4096 } },
+  vite: {
+    build: { assetsInlineLimit: preview ? 5_000_000 : 4096 },
+    // The live site loads the game only when Play is pressed. The preview keeps everything in the page.
+    plugins: preview ? [{
+      name: 'game-in-page',
+      enforce: 'pre',
+      transform: (code, id) => id.includes('/scripts/site.ts') && `import { start } from './wall';\n${code.replace("const { start } = await import('./wall');", '')}`,
+    }] : [],
+  },
 });
