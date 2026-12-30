@@ -11,12 +11,18 @@ export const me = {
 };
 
 export const intro = {
-  headline: "I turn a founder's idea into something you can build, sell and defend.",
+  headline: 'I ran two startups in college. Now I help a founder build theirs.',
   about:
     "I work in the founder's office at Off_Loop, across research, product, strategy and fundraising. I also build and attack my own security labs, and I'm a final-year computer science student in Bhilai, India.",
 };
 
 export const principles = [
+  {
+    title: "Start before I'm asked",
+    text: 'When I see a problem worth solving, I research it, build an answer and show it to the person who can use it.',
+    proof: 'I built a retention system for Laiqa and cold-emailed it to a founder. We talked for an hour.',
+    href: '/work/retention-system/',
+  },
   {
     title: 'Make the vague concrete',
     text: 'I take a loose idea and turn it into a plan people can act on: what to build first, who it is for, and how it pays for itself.',
@@ -30,16 +36,16 @@ export const principles = [
     href: '/work/off-loop/',
   },
   {
-    title: 'Show the working',
-    text: 'I build estimates from the bottom up, so they still hold when someone questions them.',
-    proof: 'Bottom-up market sizing at Off_Loop.',
-    href: '/work/off-loop/',
-  },
-  {
     title: 'Cut before adding',
     text: 'Deciding what to leave out keeps a product honest, affordable and easy to explain.',
     proof: "In FamilyGraph I built a trait predictor, then left it out because it couldn't be accurate.",
     href: '/work/familygraph/',
+  },
+  {
+    title: 'Learn from the loss',
+    text: 'When something fails, I work out why and use the answer on the next attempt.',
+    proof: "Our presentation let us down at HackIndia's 2024 national final. We fixed it, and won in 2025.",
+    href: '/work/tracevera/',
   },
   {
     title: 'Attack it, then fix it',
